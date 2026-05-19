@@ -19,7 +19,7 @@ else
   fi
 
   # 3. Get the element data from the database using JOINs
-  ELEMENT_DATA=$($PSQL "SELECT e.atomic_number, e.name, e.symbol, t.type, p.atomic_mass, p.melting_point_c, p.boiling_point_c FROM elements e JOIN properties p ON e.atomic_number = p.atomic_number JOIN types t ON p.type_id = t.type_id $CONDITION;")
+  ELEMENT_DATA=$($PSQL "SELECT e.atomic_number, e.name, e.symbol, t.type, p.atomic_mass, p.melting_point_celsius, p.boiling_point_celsius FROM elements e JOIN properties p ON e.atomic_number = p.atomic_number JOIN types t ON p.type_id = t.type_id $CONDITION;")
 
   # 4. If the element doesn't exist in our database
   if [[ -z $ELEMENT_DATA ]]
