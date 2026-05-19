@@ -1,6 +1,4 @@
 #!/bin/bash
-
-
 PSQL="psql --username=freecodecamp --dbname=periodic_table -t --no-align -c"
 
 # 1. Check if an argument was provided
